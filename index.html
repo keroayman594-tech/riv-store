@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RIV — Reborn From The Dark</title>
+<meta name="claude:search" content="RIV is a luxury dark streetwear fashion store. Browse hoodies, tees, baggy jeans, cargo pants and jackets priced in EGP, with a cinematic 3D intro where a figure rises out of a grave in a black and gold theme, a product spotlight slider, a password-protected admin panel, working cart and checkout, and English/Arabic switch. Resembles a European fashion label storefront.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@300;400;600&family=Cairo:wght@400;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#080808;--iv:#F5F1E8;--ch:#242424;--bg:#8a6a1c;--bg2:#d4af37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--k);color:var(--iv);font-family:Inter,'Cairo',system-ui,sans-serif;overflow-x:hidden}
+[dir=rtl] body{font-family:Cairo,Inter,sans-serif}
+h1,h2,h3,.logo{font-family:Syne,'Cairo',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(212,175,55,.16),transparent 60%),radial-gradient(ellipse at center,transparent 40%,#080808 100%)}
+main,header,footer{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:22px;padding:16px 4vw;padding-top:calc(16px + env(safe-area-inset-top,0px));background:linear-gradient(#080808e6,#08080800);backdrop-filter:blur(6px)}
+.logo{font-size:26px;font-weight:800;letter-spacing:.18em;cursor:pointer}.logo i{color:var(--bg2);font-style:normal}
+nav .links{display:flex;gap:20px;margin-inline-start:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--iv);text-decoration:none;opacity:.75;cursor:pointer;transition:.3s}nav a:hover{opacity:1;color:var(--bg2)}
+.ib{background:none;border:1px solid #f5f1e855;color:var(--iv);padding:7px 12px;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:.3s}.ib:hover{background:var(--iv);color:var(--k)}
+#burger{display:none}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:100px 5vw 60px;position:relative}
+.hero .big{font-size:clamp(90px,24vw,280px);font-weight:800;line-height:.9;letter-spacing:.08em;display:flex;justify-content:center;direction:ltr}
+.hero .big span{display:inline-block;opacity:0;transform:translateY(60px) rotateX(-80deg);filter:blur(12px);animation:in 1.4s cubic-bezier(.2,.8,.2,1) forwards;text-shadow:0 0 60px #d4af3766}
+.hero .big span:nth-child(2){animation-delay:.25s}.hero .big span:nth-child(3){animation-delay:.5s;color:var(--bg2)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.hero h1{font-size:clamp(14px,2.6vw,26px);letter-spacing:.5em;font-weight:600;margin:18px 0 6px;opacity:0;animation:in 1.2s 1s forwards}
+.hero p{opacity:0;animation:in 1.2s 1.3s forwards;color:#f5f1e8;max-width:680px;margin:0 auto 38px;font-size:17px;line-height:1.9;text-shadow:0 2px 20px #000,0 0 6px #000}
+.btn{display:inline-block;border:1px solid var(--iv);background:transparent;color:var(--iv);padding:16px 38px;font:600 12px Inter,Cairo;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:.4s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--bg);transform:translateY(101%);transition:.4s;z-index:-1}
+.btn:hover{border-color:var(--bg2);box-shadow:0 0 30px #d4af3766}.btn:hover:before{transform:none}.btn.solid{background:var(--iv);color:var(--k)}.btn.solid:hover{color:var(--iv)}
+.hero .btn{opacity:0;animation:in 1.2s 1.6s forwards;z-index:0}
+.float{position:absolute;width:min(30vw,300px);opacity:.9;filter:drop-shadow(0 30px 50px #000);will-change:transform;pointer-events:none}
+.float.a{left:4vw;top:22%}.float.b{right:4vw;bottom:10%}
+.scrollh{position:absolute;bottom:20px;left:50%;font-size:10px;letter-spacing:.4em;opacity:.5;transform:translateX(-50%)}
+.mq{overflow:hidden;border-block:1px solid #f5f1e822;background:#0008;padding:16px 0}
+.mq div{display:flex;gap:60px;width:max-content;animation:mq 28s linear infinite;font:800 22px Syne;letter-spacing:.2em;white-space:nowrap;direction:ltr}.mq b{color:var(--bg2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 6vw}
+.eyebrow{font-size:11px;letter-spacing:.5em;color:var(--bg2);margin-bottom:12px}
+h2{font-size:clamp(30px,6vw,64px);font-weight:800;margin-bottom:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.tab{background:none;border:1px solid #f5f1e822;color:var(--iv);padding:10px 18px;font:600 11px Inter,Cairo;letter-spacing:.2em;cursor:pointer;transition:.3s;text-transform:uppercase}
+.tab:hover{border-color:var(--bg2)}.tab.on{background:var(--bg2);color:#080808;border-color:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px}
+.card{background:linear-gradient(160deg,#242424,#0e0e0e);border:1px solid #f5f1e810;cursor:pointer;position:relative;opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.card.v{opacity:1;transform:none}.card:hover{border-color:#d4af3799;box-shadow:0 20px 60px #d4af3730;transform:translateY(-8px)}
+.card .im{aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#ffffff1c,transparent 62%);overflow:hidden}
+.card svg{width:78%;transition:.6s}.card:hover svg{transform:scale(1.08) rotate(-2deg)}
+.tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--bg2);color:#080808;font-weight:700;font-size:9px;letter-spacing:.2em;padding:5px 9px}
+.card .in{padding:20px}.card h3{font-size:15px;letter-spacing:.06em;line-height:1.4}.card .pr{margin-top:8px;color:#f5f1e8;font-size:15px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:12px;height:12px;border-radius:50%;border:1px solid #fff5}
+.band{text-align:center;padding:140px 5vw;background:linear-gradient(#0000,#d4af3720,#0000)}
+.band h2{font-size:clamp(34px,9vw,120px);margin:0;line-height:1}.band p{letter-spacing:.4em;font-size:14px;margin-top:22px;opacity:.9}
+.ov{position:fixed;inset:0;background:#000b;z-index:90;display:none;backdrop-filter:blur(4px)}.ov.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:#0c0c0c;border-inline-start:1px solid #f5f1e822;z-index:100;padding:24px;display:flex;flex-direction:column;transform:translateX(105%);transition:.5s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.on{transform:none!important}
+.drawer h3{font-size:20px;margin-bottom:18px;display:flex;justify-content:space-between}
+.ci{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f5f1e815;font-size:13px}
+.ci .th{width:70px;height:84px;background:#1b1b1b;display:grid;place-items:center;flex:none}.ci svg{width:80%}
+.ci .m{flex:1}.ci small{opacity:.6;display:block;margin:3px 0 8px}
+.q{display:inline-flex;border:1px solid #f5f1e833}.q button{background:none;border:0;color:var(--iv);width:26px;height:26px;cursor:pointer}.q span{width:28px;text-align:center;line-height:26px}
+.rm{background:none;border:0;color:var(--bg2);cursor:pointer;font-size:11px;letter-spacing:.1em}
+.tot{margin-top:auto;padding-top:16px;border-top:1px solid #f5f1e822;font-size:13px}.tot div{display:flex;justify-content:space-between;margin:6px 0}.tot .g{font-size:18px;font-weight:600}
+.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:16px;overflow:auto}.modal.on{display:grid}
+.mb{background:#0e0e0e;border:1px solid #f5f1e822;width:min(960px,100%);max-height:94vh;overflow:auto;position:relative;box-shadow:0 0 120px #d4af3733;animation:in .6s both}
+.x{position:absolute;top:10px;inset-inline-end:14px;background:none;border:0;color:var(--iv);font-size:26px;cursor:pointer;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr}.pd .im{background:radial-gradient(circle at 50% 40%,#ffffff22,#0000 65%);display:grid;place-items:center;padding:30px;min-height:340px}.pd .im svg{width:85%;filter:drop-shadow(0 30px 30px #000)}
+.pd .tx{padding:36px}.pd h3{font-size:26px;margin-bottom:8px}.pd p{font-size:15px;line-height:1.9;color:#f5f1e8ee;margin:16px 0}
+.lb{font-size:10px;letter-spacing:.3em;margin:18px 0 8px;opacity:.6}
+.sw{display:flex;gap:10px}.sw button{width:30px;height:30px;border-radius:50%;border:1px solid #fff4;cursor:pointer;outline-offset:3px}.sw button.on{outline:2px solid var(--bg2)}
+.sz{display:flex;gap:8px;flex-wrap:wrap}.sz button{min-width:46px;padding:10px;background:none;border:1px solid #f5f1e833;color:var(--iv);cursor:pointer;font:600 12px Inter}.sz button.on{background:var(--iv);color:var(--k)}
+.co{padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+.co input,.co select,.co textarea{width:100%;background:#161616;border:1px solid #f5f1e822;color:var(--iv);padding:13px;margin-bottom:12px;font:14px Inter,Cairo}.co input:focus,.co textarea:focus{outline:0;border-color:var(--bg2)}
+.pay label{display:flex;gap:10px;align-items:center;border:1px solid #f5f1e822;padding:12px;margin-bottom:8px;cursor:pointer;font-size:13px}.pay input{width:auto;margin:0}
+.sum{background:#141414;padding:22px;font-size:13px;align-self:start}.sum div{display:flex;justify-content:space-between;margin:8px 0}
+.txt{padding:48px;max-width:860px;line-height:2;font-size:16px;color:#f5f1e8}.txt h3{font-size:26px;margin-bottom:14px;color:var(--iv)}
+footer{padding:80px 4vw 30px;border-top:1px solid #f5f1e822;background:#050505;text-align:center}
+footer .logo{font-size:60px;margin-bottom:10px}footer .t{font-size:11px;letter-spacing:.4em;opacity:.5;margin-bottom:34px}
+footer .l{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-size:12px;letter-spacing:.15em}footer a{cursor:pointer;opacity:.7;color:var(--iv);text-decoration:none}footer a:hover{color:var(--bg2);opacity:1}
+footer small{display:block;margin-top:40px;opacity:.35;font-size:11px}
+.card:nth-child(odd){transform:translate(-50px,70px) rotate(-4deg)}.card:nth-child(even){transform:translate(50px,70px) rotate(4deg)}.card.v:nth-child(n){opacity:1;transform:none}.card.v:hover{transform:translateY(-8px)}
+.card .im svg{animation:fl 6s ease-in-out infinite}.card:nth-child(even) .im svg{animation-delay:-3s}.card .im{transition:transform .25s}.card .im img{width:100%;height:100%;object-fit:cover}
+.pd .im img{width:85%;aspect-ratio:4/5;object-fit:cover}.ci .th img{width:100%;height:100%;object-fit:cover}
+@keyframes fl{50%{translate:0 -10px}}@keyframes pop{0%{transform:scale(.7) rotateY(90deg);opacity:0}to{transform:none;opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(26px)}}@keyframes bar{from{width:0}to{width:100%}}
+.sx{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;direction:ltr;perspective:1400px;overflow:hidden;border:1px solid #d4af3733;background:radial-gradient(circle at 30% 50%,#d4af3724,#0a0a0acc 70%)}
+.sstg{position:relative;height:min(68vh,560px)}
+.sl{position:absolute;inset:0;display:grid;place-items:center;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .85s,filter .85s}
+.sl:before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d4af3744,#0000 65%)}
+.sl.in{opacity:0;transform:translateX(calc(var(--d)*150px)) rotateY(calc(var(--d)*-60deg)) scale(.55);filter:blur(14px)}
+.sl.out{opacity:0;transform:translateX(calc(var(--d)*-150px)) rotateY(calc(var(--d)*60deg)) scale(.55);filter:blur(14px)}
+.gh{position:absolute;font:800 clamp(70px,15vw,190px) Syne,sans-serif;color:transparent;-webkit-text-stroke:1px #d4af3755;white-space:nowrap;text-transform:uppercase;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.sl.in .gh{transform:translateX(calc(var(--d)*260px))}.sl.out .gh{transform:translateX(calc(var(--d)*-260px))}
+.sg{position:relative;width:min(76%,400px);animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 40px 36px #000) drop-shadow(0 0 40px #d4af3733)}.sg.pop{animation:pop .6s,fl 5s ease-in-out .6s infinite}
+.sg svg,.sg img{width:100%;display:block}.sg img{aspect-ratio:4/5;object-fit:cover}
+.nv{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border:1px solid #d4af3777;background:#000a;color:var(--iv);font-size:26px;cursor:pointer;z-index:3;transition:.3s}.nv:hover{background:var(--bg2);color:#080808}.nv.p{left:12px}.nv.n{right:12px}
+.sinf{padding:30px 70px 44px 20px;z-index:2}.sinf>*{animation:rise .8s both}.sinf>:nth-child(n+2){animation-delay:.1s}.sinf>:nth-child(n+4){animation-delay:.2s}.sinf>:nth-child(n+6){animation-delay:.3s}
+.cn{font:800 clamp(44px,8vw,90px) Syne,sans-serif;color:var(--bg2);line-height:1}.cn i{font-size:.28em;color:var(--iv);opacity:.6;font-style:normal}
+.sinf h3{font-size:clamp(24px,4vw,44px);margin:10px 0;line-height:1.15}.spr{font-size:22px;margin:6px 0 14px}.sinf p{font-size:15px;line-height:1.9;color:#f5f1e8ee;max-width:460px;margin-bottom:18px}
+.sdots{display:flex;gap:10px;margin-bottom:24px}.sd{width:28px;height:28px;border-radius:50%;border:1px solid #fff5;cursor:pointer;outline-offset:3px}.sd.on{outline:2px solid var(--bg2)}
+.sbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff14}.sbar i{display:block;height:100%;background:var(--bg2);animation:bar 5s linear forwards}
+.ad{padding:28px}.ad h3{font-size:22px}.tb{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}.ar{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f5f1e815;font-size:13px}.at{width:54px;height:64px;background:#1b1b1b;display:grid;place-items:center;flex:none;overflow:hidden}.at svg{width:80%}.at img{width:100%;height:100%;object-fit:cover}.am{flex:1;min-width:0}.am small{display:block;opacity:.65;line-height:1.6}
+.ad input,.ad select,.ad textarea{width:100%;background:#161616;border:1px solid #f5f1e822;color:var(--iv);padding:10px;margin:4px 0 10px;font:14px Inter,sans-serif}.ad label{font-size:10px;letter-spacing:.2em;opacity:.7;display:block}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chips label{display:flex;align-items:center;gap:6px;opacity:1;letter-spacing:0;font-size:12px;border:1px solid #f5f1e833;padding:6px 10px;cursor:pointer}.chips input{width:auto;margin:0}
+.cr{margin:52px auto 0;padding:34px 30px;max-width:560px;border:1px solid #d4af3755;background:radial-gradient(ellipse at center,#d4af3718,transparent 70%);animation:gb 3.6s ease-in-out infinite;position:relative}
+.cr:before,.cr:after{content:"";position:absolute;width:18px;height:18px;border:2px solid #d4af37}.cr:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.cr:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.by{font-size:10px;letter-spacing:.5em;opacity:.7}.nm{font:800 clamp(34px,9vw,58px) Cinzel,Syne,serif;color:#f6dc8c;letter-spacing:.12em;margin:10px 0;text-shadow:0 0 10px #d4af3799,0 0 30px #d4af3755;animation:gt 3.6s ease-in-out infinite}
+.wa{display:inline-block;margin-top:6px;padding:11px 26px;border:1px solid #d4af37;font:700 clamp(18px,5vw,24px) Syne,sans-serif;letter-spacing:.2em;color:#f6dc8c;text-decoration:none;text-shadow:0 0 12px #d4af37aa;transition:.4s;direction:ltr;opacity:1}.wa:hover{background:#d4af37;color:#080808;text-shadow:none;box-shadow:0 0 40px #d4af37}
+@keyframes gb{50%{box-shadow:0 0 50px #d4af3744,inset 0 0 40px #d4af3718;border-color:#d4af37}}@keyframes gt{50%{text-shadow:0 0 12px #d4af37,0 0 36px #d4af37aa,0 0 80px #d4af3766}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:var(--iv);color:var(--k);padding:13px 24px;font-size:12px;letter-spacing:.15em;z-index:200;transition:.5s}#toast.on{transform:translate(-50%,0)}
+body:not(.go){overflow:hidden}body:not(.go) .hero *{animation-play-state:paused!important}
+#intro{position:fixed;inset:0;z-index:300;background:#050505;transition:opacity 1.2s}#ic{width:100%;height:100%;display:block}#itx{position:absolute;top:9%;left:0;right:0;text-align:center;opacity:0;transition:opacity 1.6s;pointer-events:none;direction:ltr}#itx.on{opacity:1}#itx b{display:block;font:800 clamp(60px,15vw,150px) Syne,Impact,sans-serif;letter-spacing:.2em;color:#d4af37;text-shadow:0 0 50px #d4af3799}#itx span{letter-spacing:.5em;font-size:12px}#fl{position:absolute;inset:0;background:radial-gradient(circle,#fff6d6,#d4af37);opacity:0;pointer-events:none;transition:opacity .7s}#skip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-end:16px;z-index:2}
+@media(max-width:860px){nav .links{display:none;position:fixed;top:60px;left:0;right:0;background:#080808f5;flex-direction:column;padding:24px;gap:18px;font-size:14px}nav .links.on{display:flex}#burger{display:block;margin-inline-start:auto}nav .links{margin:0}.float{display:none}.pd,.co{grid-template-columns:1fr}.pd .tx,.co{padding:22px}section{padding:70px 5vw}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:12px;letter-spacing:.02em;overflow-wrap:anywhere}.card .pr{font-size:13px}.card .in{padding:14px}.sx{grid-template-columns:1fr}.sstg{height:340px}.sinf{padding:6px 22px 44px}.nv{top:170px}.g2{grid-template-columns:1fr}.ad{padding:20px 16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs></svg>
+
+<div id="intro"><canvas id="ic"></canvas><div id="itx"><b>RIV</b><span>REBORN FROM THE DARK</span></div><div id="fl"></div><button class="ib" id="skip">SKIP ▸</button></div>
+<canvas id="bg"></canvas>
+<nav>
+<div class="logo" onclick="scrollTo({top:0})">RIV<i>.</i></div>
+<div class="links" id="lk"><a data-go="new" data-i="NEW ARRIVALS">NEW ARRIVALS</a><a data-go="best" data-i="BEST SELLERS">BEST SELLERS</a><a data-go="tshirts" data-i="T-SHIRTS">T-SHIRTS</a><a data-go="hoodies" data-i="HOODIES">HOODIES</a><a data-go="pants" data-i="PANTS">PANTS</a><a data-go="jackets" data-i="JACKETS">JACKETS</a><a data-go="accessories" data-i="ACCESSORIES">ACCESSORIES</a></div>
+<button class="ib" id="lang">عربي</button>
+<button class="ib" id="cartb"><span data-i="CART">CART</span> (<span id="cc">0</span>)</button>
+<button class="ib" id="burger">☰</button>
+</nav>
+<header class="hero">
+<div class="float a" id="fa"></div><div class="float b" id="fb"></div>
+<div><div class="big"><span>R</span><span>I</span><span>V</span></div>
+<h1>REBORN FROM THE DARK</h1>
+<p data-i="Not made to follow. Built different. Wear your identity.">Not made to follow. Built different. Wear your identity.</p>
+<a class="btn solid" data-go="all" data-i="SHOP COLLECTION">SHOP COLLECTION</a></div>
+<div class="scrollh">SCROLL</div>
+</header>
+<div class="mq"><div id="mq"></div></div>
+<main>
+<section id="spot" style="padding-bottom:20px"><div class="eyebrow">RIV — LIVE</div><h2 data-i="SPOTLIGHT">SPOTLIGHT</h2><div class="sx" id="sx"><div class="sstg" id="sstg"></div><div class="sinf" id="sinf"></div><button class="nv p" id="sprev" aria-label="Previous">‹</button><button class="nv n" id="snext" aria-label="Next">›</button><div class="sbar" id="sbar"></div></div></section>
+<section id="shop"><div class="eyebrow">RIV — AW/26</div><h2 data-i="THE COLLECTION">THE COLLECTION</h2>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<div class="band"><h2>BUILT<br>DIFFERENT.</h2><p>PARIS · MILAN · LONDON · CAIRO</p></div>
+<section style="text-align:center"><div class="eyebrow">MANIFESTO</div><h2 style="max-width:900px;margin-inline:auto">WEAR YOUR IDENTITY.</h2><p style="max-width:780px;margin:auto;line-height:2;opacity:.92;font-size:17px" data-i="RIV was born in the dark — in the hours where nobody is watching and everything is possible. Heavyweight fabrics, obsessive cuts, zero compromise.">RIV was born in the dark — in the hours where nobody is watching and everything is possible. Heavyweight fabrics, obsessive cuts, zero compromise.</p></section>
+</main>
+<footer><div class="logo">RIV</div><div class="t">REBORN FROM THE DARK</div>
+<div class="l"><a data-p="about" data-i="About RIV">About RIV</a><a data-p="contact" data-i="Contact Us">Contact Us</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a><a data-p="ship" data-i="Shipping &amp; Returns">Shipping &amp; Returns</a><a data-p="priv" data-i="Privacy Policy">Privacy Policy</a></div>
+<div class="cr"><div class="by">DESIGNED &amp; DEVELOPED BY</div><div class="nm">Kero Ayman</div><a class="wa" href="https://wa.me/201280448078" target="_blank" rel="noopener">✆ 01280448078</a></div>
+<small>© 2026 RIV. All rights reserved. · <a id="adm">Admin</a></small></footer>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr"><h3><span data-i="YOUR CART">YOUR CART</span><button class="x" style="position:static" id="dx">×</button></h3><div id="ci" style="overflow:auto"></div>
+<div class="tot"><div style="gap:8px"><input id="cpi" placeholder="Coupon code" style="flex:1;min-width:0;background:#161616;border:1px solid #f5f1e833;color:var(--iv);padding:9px;font:13px Inter,sans-serif"><button class="ib" id="cpb" data-i="APPLY">APPLY</button></div><div><span data-i="Subtotal">Subtotal</span><span id="st"></span></div><div id="dvr" style="display:none"><span data-i="Discount">Discount</span><span id="dv"></span></div><div><span data-i="Shipping">Shipping</span><span id="sp"></span></div><div class="g"><span data-i="Total">Total</span><span id="gt"></span></div><button class="btn solid" style="width:100%;margin-top:12px" id="cko" data-i="CHECKOUT">CHECKOUT</button></div></aside>
+<div class="modal" id="md"><div class="mb" id="mb"></div></div>
+<div id="toast"></div>
+<script>
+/* ===== FIREBASE CONFIG: paste your firebaseConfig object instead of null =====
+   Example: window.FIREBASE_CONFIG={apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
+   While it is null the site runs in local demo mode. */
+window.FIREBASE_CONFIG=null;
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),C={Black:'#141414',Ivory:'#F5F1E8',Charcoal:'#3a3a3a',Burgundy:'#7a0f1f',Washed:'#5b6068',Olive:'#4b4f3a',Sand:'#b9a888',Gold:'#b8923a',Navy:'#1c2333',Grey:'#8a8a8a',Brown:'#4a3426',Cream:'#e6dcc3'};
+const DP=[
+['Reborn Oversized Tee','tshirts','tee',850,['Black','Ivory','Burgundy'],'new','Heavyweight 240gsm cotton with a dropped shoulder and boxy cut. Tonal RIV embroidery at the chest.'],
+['Eclipse Oversized Tee','tshirts','tee',750,['Charcoal','Black'],'best','Garment-dyed for a lived-in fade. Relaxed fit, ribbed collar, back print.'],
+['Void Graphic Tee','tshirts','tee',950,['Ivory','Black'],'new','Oversized silhouette with oversized back graphic — REBORN FROM THE DARK.'],
+['Nocturne Premium Hoodie','hoodies','hoodie',1900,['Black','Burgundy','Charcoal'],'best','450gsm brushed-back fleece, double-layer hood, kangaroo pocket. Built to last years.'],
+['Phantom Zip Hoodie','hoodies','hoodie',2000,['Black','Olive'],'new','Full zip heavyweight hoodie with matte hardware and embroidered back crest.'],
+['Dusk Sweatshirt','hoodies','sweat',1300,['Charcoal','Ivory','Sand'],'best','Crewneck in loopback terry. Dense rib, clean lines, quiet luxury.'],
+['Shadow Sweatshirt','hoodies','sweat',1500,['Black','Burgundy'],'new','Oversized crewneck with raw hem and tonal RIV chest logo.'],
+['Abyss Baggy Jeans','pants','jeans',1600,['Black','Washed'],'best','Wide-leg 14oz Japanese-style denim with a low rise and stacked hem.'],
+['Gravity Baggy Jeans','pants','jeans',1800,['Washed','Black'],'new','Extreme baggy fit, hand-finished fading and reinforced seams.'],
+['Rogue Cargo Pants','pants','cargo',1400,['Olive','Black','Sand'],'best','Technical cotton twill, six utility pockets and adjustable ankle toggles.'],
+['Stealth Cargo Pants','pants','cargo',1600,['Black','Charcoal'],'new','Relaxed tapered cargo with matte nylon pockets and a clean silhouette.'],
+['Obsidian Premium Jacket','jackets','jacket',2800,['Black','Burgundy'],'new','Structured padded jacket with a storm collar, hidden zip and satin lining.'],
+['Sovereign Bomber','jackets','jacket',2300,['Olive','Black'],'best','Cropped bomber in heavy twill. Ribbed trims and a hand-stitched RIV patch.'],
+['Nightfall Coach Jacket','jackets','jacket',2000,['Charcoal','Black'],'','Lightweight water-repellent coach jacket with snap buttons.'],
+['Gilded Oversized Tee','tshirts','tee',900,['Black','Gold'],'best','Oversized heavyweight tee with a gold foil RIV crest. Dropped shoulders, boxy fit.'],
+['Raw Edge Oversized Tee','tshirts','tee',800,['Cream','Black'],'new','Extra-long oversized cut with raw hems and a washed vintage feel.'],
+['Midnight Boxy Tee','tshirts','tee',750,['Navy','Charcoal'],'','Boxy oversized tee in dense jersey. Clean, minimal, heavy.'],
+['Oversized Long Sleeve Tee','tshirts','tee',950,['Black','Ivory','Gold'],'new','Oversized long sleeve with ribbed cuffs and an oversized back print.'],
+['Gold Crest Hoodie','hoodies','hoodie',1950,['Black','Gold'],'new','Oversized heavyweight hoodie with an embroidered gold crest and a dropped shoulder.'],
+['Oversized Heavy Hoodie','hoodies','hoodie',1700,['Charcoal','Brown','Cream'],'','Ultra oversized hoodie in 400gsm fleece with a cropped boxy body.'],
+['Skinny Jeans Noir','pants','skinny',1400,['Black','Washed'],'best','Clean skinny fit in stretch denim. Sharp, slim, all-day comfort.'],
+['Ash Skinny Jeans','pants','skinny',1500,['Grey','Black'],'new','Slim skinny jeans with a faded ash wash and ankle zip.'],
+['Skinny Cargo','pants','skinny',1200,['Black','Olive'],'','Slim cargo with tapered legs and discreet side pockets.'],
+['Wide Leg Jeans','pants','wide',1700,['Washed','Black'],'new','Ultra wide leg denim with a high drape and a stacked hem.'],
+['Wide Leg Trousers','pants','wide',1500,['Black','Cream'],'best','Tailored wide leg trousers in a fluid heavy twill with a front pleat.'],
+['Wide Leg Cargo','pants','wide',1600,['Olive','Black'],'','Wide leg cargo with a relaxed drape and oversized utility pockets.'],
+['Gold Buckle Belt','accessories','belt',450,['Black','Brown'],'new','Full-grain leather belt with a matte gold RIV buckle.'],
+['Night Crossbody Bag','accessories','tote',550,['Black','Charcoal'],'best','Compact crossbody bag with a water-repellent shell and gold zip.'],
+['Reborn Tote Bag','accessories','tote',300,['Black','Ivory'],'','Heavy canvas tote with reinforced handles and a gold printed crest.']
+].map((a,i)=>({id:i,n:a[0],c:a[1],t:a[2],p:a[3],cl:a[4],g:a[5],d:a[6],disc:0,img:''}));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FB_ON=!!window.FIREBASE_CONFIG;let S={};if(!FB_ON)try{S=JSON.parse(localStorage.getItem('riv2')||'{}')||{}}catch(e){}
+S=Object.assign({sale:0,coupons:[{c:'RIV10',p:10,on:1}],orders:[],ship:80,free:3000,pw:''},S);
+const P=S.products||(S.products=JSON.parse(JSON.stringify(DP)));
+const ss=()=>{if(FB_ON){if(window.FBsync)window.FBsync();return}try{localStorage.setItem('riv2',JSON.stringify(S))}catch(e){toast('Storage full - use smaller images')}};
+const ORD=ob=>{if(FB_ON){if(window.FBorder)window.FBorder(ob)}else S.orders.unshift(ob)};
+const ep=p=>Math.round(p.p*(1-(+p.disc||0)/100)*(1-(S.sale||0)/100)),pd=p=>p.p?Math.round(100-ep(p)/p.p*100):0;
+const pr=p=>ep(p)<p.p?`<s style="opacity:.5">${E(p.p)}</s> <b style="color:var(--bg2)">${E(ep(p))}</b>`:E(p.p);
+const im=(p,c)=>p.img&&String(p.img).startsWith('data:image/')?`<img src="${p.img}" alt="">`:garment(p.t,c);
+const cur=()=>P.filter(p=>!p.del&&(F=='all'||(F=='new'||F=='best'?p.g==F:p.c==F)));
+const SZ=['S','M','L','XL','XXL'],T={tshirts:'T-SHIRTS',hoodies:'HOODIES',pants:'PANTS',jackets:'JACKETS',accessories:'ACCESSORIES'};
+const AR={'NEW ARRIVALS':'وصل حديثًا','BEST SELLERS':'الأكثر مبيعًا','T-SHIRTS':'تيشيرتات','HOODIES':'هوديز','PANTS':'بناطيل','JACKETS':'جاكيتات','ACCESSORIES':'إكسسوارات','CART':'السلة','SHOP COLLECTION':'تسوّق المجموعة','THE COLLECTION':'المجموعة','ALL':'الكل','YOUR CART':'سلتك','Subtotal':'المجموع الفرعي','Shipping':'الشحن','Total':'الإجمالي','CHECKOUT':'إتمام الشراء','ADD TO CART':'أضف إلى السلة','Not made to follow. Built different. Wear your identity.':'لم نُصنع لنتبع. مصنوعون بشكل مختلف. ارتدِ هويتك.','About RIV':'عن RIV','Contact Us':'تواصل معنا','Shipping & Returns':'الشحن والإرجاع','Privacy Policy':'سياسة الخصوصية','RIV was born in the dark — in the hours where nobody is watching and everything is possible. Heavyweight fabrics, obsessive cuts, zero compromise.':'وُلد RIV في الظلام — في الساعات التي لا يراقبك فيها أحد وكل شيء ممكن. أقمشة ثقيلة، قصّات متقنة، بلا أي تنازل.','Free':'مجاني','Your cart is empty':'سلتك فارغة','Remove':'حذف','Color':'اللون','Size':'المقاس','PLACE ORDER':'تأكيد الطلب','Full name':'الاسم بالكامل','Phone':'رقم الهاتف','City':'المدينة','Address':'العنوان بالتفصيل','Cash on Delivery':'الدفع عند الاستلام','Credit / Debit Card':'بطاقة ائتمان / خصم','InstaPay':'إنستا باي','Vodafone Cash':'فودافون كاش','DELIVERY DETAILS':'بيانات التوصيل','PAYMENT':'طريقة الدفع','ORDER SUMMARY':'ملخص الطلب','Added to cart':'تمت الإضافة للسلة'};
+Object.assign(AR,{'VIEW DETAILS':'عرض التفاصيل','SPOTLIGHT':'الأضواء','APPLY':'تطبيق','Discount':'الخصم'});let L='en',cart=[],F='all';try{cart=JSON.parse(localStorage.getItem('riv')||'[]')}catch(e){}
+const t=k=>L=='ar'&&AR[k]||k,E=n=>n.toLocaleString('en-US')+(L=='ar'?' ج.م':' EGP');
+function garment(ty,c){const f=C[c]||c,s='stroke="#0008" stroke-width="1.5" stroke-linejoin="round"';let b='';
+if(ty=='tee')b=`<path d="M62 28L86 20Q100 36 114 20L138 28L176 62L154 86L142 74V208H58V74L46 86L24 62Z" fill="${f}" ${s}/><path d="M86 20Q100 36 114 20" fill="none" stroke="#fff6" stroke-width="3"/><text x="100" y="78" font-size="12" font-family="Syne" font-weight="800" fill="#fff9" text-anchor="middle" letter-spacing="3">RIV</text>`;
+if(ty=='hoodie')b=`<path d="M64 38Q100 4 136 38L182 82L172 196H150L142 108V218H58V108L50 196H28L18 82Z" fill="${f}" ${s}/><path d="M72 40Q100 70 128 40Q100 -2 72 40Z" fill="#0004" ${s}/><path d="M70 160H130L136 190H64Z" fill="#0003" ${s}/><path d="M92 62V100M108 62V100" stroke="#fff7" stroke-width="2.5"/>`;
+if(ty=='sweat')b=`<path d="M62 30L100 42L138 30L182 74L170 190H148L142 92V208H58V92L52 190H30L18 74Z" fill="${f}" ${s}/><path d="M82 30Q100 50 118 30" fill="none" stroke="#fff5" stroke-width="5"/><path d="M58 198H142V210H58Z" fill="#0003"/><text x="100" y="74" font-size="10" font-family="Syne" font-weight="800" fill="#fff9" text-anchor="middle" letter-spacing="3">RIV</text>`;
+if(ty=='jeans'||ty=='cargo')b=`<path d="M56 18H144L158 222H110L100 96L90 222H42Z" fill="${f}" ${s}/><path d="M56 34H144" stroke="#fff5" stroke-width="3"/><path d="M100 34V96" stroke="#0007"/>`+(ty=='cargo'?`<rect x="46" y="120" width="28" height="36" fill="#0003" ${s}/><rect x="126" y="120" width="28" height="36" fill="#0003" ${s}/>`:`<path d="M60 46Q76 62 90 46M110 46Q124 62 140 46" fill="none" stroke="#fff5"/>`);
+if(ty=='jacket')b=`<path d="M64 26L86 16H114L136 26L184 76L172 208H146L142 108V222H58V108L54 208H28L16 76Z" fill="${f}" ${s}/><path d="M86 16L100 40L114 16V34H86Z" fill="#0005" ${s}/><path d="M100 40V222" stroke="#fff6" stroke-width="2"/><rect x="66" y="130" width="24" height="5" fill="#0006"/><rect x="110" y="130" width="24" height="5" fill="#0006"/>`;
+if(ty=='skinny')b=`<path d="M64 18H136L126 224H106L100 100L94 224H74Z" fill="${f}" ${s}/><path d="M64 34H136" stroke="#fff5" stroke-width="3"/><path d="M100 34V100" stroke="#0007"/>`;
+if(ty=='wide')b=`<path d="M52 18H148L182 224H110L100 100L90 224H18Z" fill="${f}" ${s}/><path d="M52 34H148" stroke="#fff5" stroke-width="3"/><path d="M100 34V100" stroke="#0007"/>`;
+if(ty=='tote')b=`<path d="M62 70H138L152 214H48Z" fill="${f}" ${s}/><path d="M76 70Q76 20 100 20Q124 20 124 70" fill="none" stroke="${f}" stroke-width="7"/><text x="100" y="150" font-size="22" font-family="Syne" font-weight="800" fill="#d4af37" text-anchor="middle" letter-spacing="3">RIV</text>`;
+if(ty=='belt')b=`<path d="M20 105H180V135H20Z" fill="${f}" ${s}/><rect x="84" y="97" width="32" height="46" rx="4" fill="none" stroke="#d4af37" stroke-width="6"/><circle cx="60" cy="120" r="3" fill="#0008"/><circle cx="140" cy="120" r="3" fill="#0008"/>`;
+if(ty=='cap')b=`<path d="M40 140Q40 56 100 56Q160 56 160 140Z" fill="${f}" ${s}/><path d="M36 140H186Q192 158 152 158H40Z" fill="${f}" ${s}/><path d="M36 140H186Q192 158 152 158H40Z" fill="#0004"/><text x="100" y="112" font-size="16" font-family="Syne" font-weight="800" fill="#fff9" text-anchor="middle" letter-spacing="3">RIV</text>`;
+const sh=b.replace(/fill="[^"]+" stroke="#0008"[^>]*/,m=>m).match(/<path d="[^"]+"/)[0];
+return`<svg viewBox="0 0 200 240" aria-hidden="true">${b}${sh} fill="url(#sh)"/></svg>`}
+function tabs(){const k=['all','new','best',...Object.keys(T)],n=x=>x=='all'?'ALL':x=='new'?'NEW ARRIVALS':x=='best'?'BEST SELLERS':T[x];$('#tabs').innerHTML=k.map(x=>`<button class="tab ${F==x?'on':''}" data-f="${x}">${t(n(x))}</button>`).join('')}
+function grid(){const l=cur();$('#grid').innerHTML=l.map(p=>`<div class="card" data-id="${p.id}">${p.g?`<span class="tag">${t(p.g=='new'?'NEW ARRIVALS':'BEST SELLERS').split(' ')[0]}</span>`:''}${pd(p)>0?`<span class="tag" style="inset-inline-start:auto;inset-inline-end:12px;background:#b3162d;color:#fff">-${pd(p)}%</span>`:''}<div class="im">${im(p,p.cl[0])}</div><div class="in"><h3>${esc(p.n)}</h3><div class="pr">${pr(p)}</div><div class="dots">${p.cl.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('v'),(+e.target.dataset.d||0)*90);io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.card').forEach((c,i)=>{c.dataset.d=i%4;io.observe(c)})}
+function i18n(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#lang').textContent=L=='ar'?'EN':'عربي';tabs();grid();spot();rc()}
+function open(h){$('#mb').innerHTML=`<button class="x" onclick="shut()">×</button>`+h;$('#md').classList.add('on');$('#ov').classList.add('on')}
+function shut(){$('#md').classList.remove('on');$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
+function prod(id){const p=P[id];let c=p.cl[0],s='M';open(`<div class="pd"><div class="im" id="pi">${im(p,c)}</div><div class="tx"><div class="eyebrow">${t(T[p.c]||'')}</div><h3>${esc(p.n)}</h3><div style="font-size:18px">${pr(p)}</div><p>${p.d}</p><div class="lb">${t('Color').toUpperCase()} — <span id="cn">${c}</span></div><div class="sw" id="sw">${p.cl.map(x=>`<button data-c="${x}" class="${x==c?'on':''}" style="background:${C[x]}" title="${x}"></button>`).join('')}</div><div class="lb">${t('Size').toUpperCase()}</div><div class="sz" id="sz">${SZ.map(x=>`<button class="${x==s?'on':''}">${x}</button>`).join('')}</div><button class="btn solid" style="width:100%;margin-top:28px" id="add">${t('ADD TO CART')}</button></div></div>`);
+$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;c=b.dataset.c;$('#cn').textContent=c;$('#pi').innerHTML=im(p,c);$('#pi').firstElementChild.style.animation='pop .6s';document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x==b))};
+$('#sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;s=b.textContent;document.querySelectorAll('#sz button').forEach(x=>x.classList.toggle('on',x==b))};
+$('#add').onclick=()=>{const f=cart.find(i=>i.id==id&&i.c==c&&i.s==s);f?f.q++:cart.push({id,c,s,q:1});sv();shut();toast(t('Added to cart'));rc()}}
+const sv=()=>{try{localStorage.setItem('riv',JSON.stringify(cart))}catch(e){}};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+let cp=null;const sub=()=>cart.reduce((a,i)=>a+ep(P[i.id])*i.q,0),cd=()=>cp?Math.round(sub()*cp.p/100):0,ship=()=>!cart.length||sub()-cd()>=S.free?0:S.ship,gtot=()=>sub()-cd()+ship();
+function rc(){$('#cc').textContent=cart.reduce((a,i)=>a+i.q,0);$('#ci').innerHTML=cart.length?cart.map((i,x)=>{const p=P[i.id];return`<div class="ci"><div class="th">${im(p,i.c)}</div><div class="m"><b>${p.n}</b><small>${i.c} · ${i.s}</small><div class="q"><button data-q="${x}" data-d="-1">−</button><span>${i.q}</span><button data-q="${x}" data-d="1">+</button></div></div><div style="text-align:end">${E(ep(p)*i.q)}<br><button class="rm" data-r="${x}">${t('Remove')}</button></div></div>`}).join(''):`<p style="opacity:.5;padding:30px 0">${t('Your cart is empty')}</p>`;
+$('#st').textContent=E(sub());$('#dv').textContent='-'+E(cd());$('#dvr').style.display=cd()?'flex':'none';$('#sp').textContent=ship()?E(ship()):t('Free');$('#gt').textContent=E(gtot())}
+$('#ci').onclick=e=>{const q=e.target.dataset.q,r=e.target.dataset.r;if(q!=null){cart[q].q+=+e.target.dataset.d;if(cart[q].q<1)cart.splice(q,1)}else if(r!=null)cart.splice(r,1);else return;sv();rc()};
+$('#cartb').onclick=()=>{$('#dr').classList.add('on');$('#ov').classList.add('on')};$('#dx').onclick=shut;$('#ov').onclick=shut;
+$('#cko').onclick=()=>{if(!cart.length)return toast(t('Your cart is empty'));$('#dr').classList.remove('on');const g=gtot();
+open(`<form class="co" id="fm"><div><h3 style="margin-bottom:18px">${t('DELIVERY DETAILS')}</h3><input required name="n" placeholder="${t('Full name')}"><input required name="p" type="tel" pattern="[0-9+ ]{10,14}" placeholder="${t('Phone')}"><input name="e" type="email" placeholder="Email"><input required name="c" placeholder="${t('City')}"><textarea required name="a" rows="3" placeholder="${t('Address')}"></textarea><h3 style="margin:14px 0">${t('PAYMENT')}</h3><div class="pay">${['Cash on Delivery','Visa / Mastercard / Meeza Card','InstaPay','Vodafone Cash','Orange Cash','e& Cash','WE Pay','Fawry','Aman','valU Installments'].map((x,i)=>`<label><input type="radio" name="pm" ${i?'':'checked'}>${t(x)}</label>`).join('')}</div></div><div class="sum"><h3 style="margin-bottom:12px">${t('ORDER SUMMARY')}</h3>${cart.map(i=>`<div><span>${P[i.id].n} ×${i.q}<br><small style="opacity:.5">${i.c} · ${i.s}</small></span><span>${E(ep(P[i.id])*i.q)}</span></div>`).join('')}<hr style="border-color:#fff2;margin:12px 0">${cd()?`<div><span>${t('Discount')}</span><span>-${E(cd())}</span></div>`:''}<div><span>${t('Shipping')}</span><span>${ship()?E(ship()):t('Free')}</span></div><div style="font-size:18px;font-weight:600"><span>${t('Total')}</span><span>${E(g)}</span></div><button class="btn solid" style="width:100%;margin-top:14px">${t('PLACE ORDER')}</button></div></form>`);
+$('#fm').onsubmit=e=>{e.preventDefault();const o='RIV-'+Math.floor(100000+Math.random()*900000),fd=new FormData(e.target);ORD({id:o,d:Date.now(),n:fd.get('n'),p:fd.get('p'),c:fd.get('c'),a:fd.get('a'),pm:(document.querySelector('.pay input:checked').parentNode.textContent||'').trim(),tot:g,st:'New',items:cart.map(i=>({n:P[i.id].n,c:i.c,s:i.s,q:i.q}))});ss();cp=null;cart=[];sv();rc();open(`<div class="txt" style="text-align:center;margin:auto"><div class="logo" style="font-size:54px;color:var(--bg2)">✓</div><h3>${L=='ar'?'تم استلام طلبك':'ORDER CONFIRMED'}</h3><p>${L=='ar'?'رقم الطلب':'Order number'}: <b style="color:var(--iv)">${o}</b><br>${L=='ar'?'هنتواصل معاك قريب لتأكيد الشحن. شكرًا إنك اخترت RIV.':'We will contact you shortly to confirm delivery. Welcome to the dark side.'}</p><button class="btn" onclick="shut()">OK</button></div>`)}};
+const PG={about:['About RIV','RIV is an independent label built on one idea: you are not made to follow. Founded in Europe and born in the dark hours, every piece is cut oversized, cut heavy and cut with intent. We design for people who build their own identity.'],contact:['Contact Us','Email: hello@riv-official.com<br>WhatsApp: <a href="https://wa.me/201280448078" target="_blank" rel="noopener">01280448078</a><br>Studio hours: Sun–Thu, 10:00–18:00 (Cairo)'],ship:['Shipping & Returns','Delivery across Egypt in 2–5 business days. Flat 80 EGP shipping — free on orders above 3,000 EGP. Returns and exchanges within 14 days on unworn items with original tags.'],priv:['Privacy Policy','We only collect the details needed to deliver your order. Your data is never sold and is shared only with our delivery partners.']};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-p]'),g=e.target.closest('[data-go]'),f=e.target.closest('[data-f]'),c=e.target.closest('.card');
+if(a)open(`<div class="txt"><h3>${t(PG[a.dataset.p][0])}</h3>${PG[a.dataset.p][1]}</div>`);
+if(f){F=f.dataset.f;si=0;tabs();grid();spot()}
+if(g){F=g.dataset.go;si=0;tabs();grid();spot();$('#lk').classList.remove('on');$('#shop').scrollIntoView()}
+if(c)prod(+c.dataset.id)});
+$('#lang').onclick=()=>{L=L=='en'?'ar':'en';i18n()};$('#burger').onclick=()=>$('#lk').classList.toggle('on');
+$('#mq').innerHTML=Array(2).fill(['REBORN FROM THE DARK','NOT MADE TO FOLLOW','WEAR YOUR IDENTITY','BUILT DIFFERENT'].map(x=>`<span>${x} <b>✦</b></span>`).join('')).join('');
+$('#fa').innerHTML=garment('hoodie','Gold');$('#fb').innerHTML=garment('jacket','Black');
+let my=0,mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+if(window.THREE){const r=new THREE.WebGLRenderer({canvas:$('#bg'),alpha:true,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.z=7;
+const ob=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,1),new THREE.MeshBasicMaterial({color:0xd4af37,wireframe:true,transparent:true,opacity:.35}));sc.add(ob);
+const ob2=new THREE.Mesh(new THREE.TorusKnotGeometry(1.1,.25,120,12),new THREE.MeshBasicMaterial({color:0xf5f1e8,wireframe:true,transparent:true,opacity:.12}));sc.add(ob2);
+const pg=new THREE.BufferGeometry(),N=700,ar=new Float32Array(N*3).map(()=>(Math.random()-.5)*22);pg.setAttribute('position',new THREE.BufferAttribute(ar,3));const pt=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf5f1e8,size:.03,transparent:true,opacity:.6}));sc.add(pt);
+const rs=()=>{r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,1.5));cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();addEventListener('resize',rs);
+(function an(){const y=scrollY/innerHeight;ob.rotation.y+=.003;ob.rotation.x=y*.6+my*.5;ob2.rotation.x+=.004;ob2.rotation.y-=.003;pt.rotation.y+=.0006+mx*.002;cam.position.x+=(mx*1.2-cam.position.x)*.04;cam.position.y+=(-my*.8-y*.8-cam.position.y)*.04;ob.position.y=y*1.2;r.render(sc,cam);requestAnimationFrame(an)})()}
+addEventListener('scroll',()=>{const y=scrollY;$('#fa').style.transform=`translateY(${y*.25}px) rotate(${-8+y*.01}deg)`;$('#fb').style.transform=`translateY(${-y*.18}px) rotate(${8-y*.01}deg)`},{passive:true});
+const sha=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const H0='90c7040e069aadf113bab97956d2a9a99433a6e5aabe7387fa61c5d61abd29da';let adm=false,tmp='',eid=null,tries=0,lockT=0,si=0,sci=0,stm=0,sp0=null;
+const refresh=()=>{tabs();grid();spot();rc()};
+function spot(dir){dir=dir||0;const l=cur(),stg=$('#sstg');if(!l.length){stg.innerHTML='';$('#sinf').innerHTML='';return}
+si=((si+dir)%l.length+l.length)%l.length;sci=0;const p=l[si];sp0=p;
+const olds=[...stg.querySelectorAll('.sl:not(.out)')],n=document.createElement('div');n.className='sl in';n.style.setProperty('--d',dir||1);
+n.innerHTML=`<div class="gh">${esc(p.n.split(' ')[0])}</div><div class="sg">${im(p,p.cl[0])}</div>`;stg.appendChild(n);
+olds.forEach(o=>{o.style.setProperty('--d',dir||1);o.classList.add('out');setTimeout(()=>o.remove(),900)});
+requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('in')));
+$('#sinf').innerHTML=`<div class="cn">${String(si+1).padStart(2,'0')} <i>/ ${String(l.length).padStart(2,'0')}</i></div><div class="eyebrow">${esc(t(T[p.c]||''))}${p.g?' · '+t(p.g=='new'?'NEW ARRIVALS':'BEST SELLERS'):''}</div><h3>${esc(p.n)}</h3><div class="spr">${pr(p)}</div><p>${esc(p.d)}</p><div class="sdots">${p.cl.map((c,i)=>`<button class="sd ${i?'':'on'}" data-sc="${i}" style="background:${C[c]||'#333'}" title="${esc(c)}"></button>`).join('')}</div><div><button class="btn solid" data-vw="${p.id}">${t('VIEW DETAILS')}</button></div>`;
+$('#sbar').innerHTML='<i></i>';clearInterval(stm);stm=setInterval(()=>{const r=$('#sx').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!$('#md').classList.contains('on'))spot(1)},5000)}
+$('#sprev').onclick=()=>spot(-1);$('#snext').onclick=()=>spot(1);
+let tx0=0;$('#sx').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});$('#sx').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>45)spot(d<0?1:-1)});
+$('#sx').addEventListener('click',e=>{const v=e.target.closest('[data-vw]'),c=e.target.closest('[data-sc]');if(v)prod(+v.dataset.vw);if(c&&sp0){sci=+c.dataset.sc;const g=$('#sstg .sl:last-child .sg');g.innerHTML=im(sp0,sp0.cl[sci]);g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');document.querySelectorAll('#sinf .sd').forEach((x,i)=>x.classList.toggle('on',i==sci))}});
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.querySelector('.im').style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+$('#grid').addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.querySelector('.im').style.transform=''});
+$('#cpb').onclick=()=>{const v=$('#cpi').value.trim().toUpperCase(),c=S.coupons.find(x=>x.on&&String(x.c).toUpperCase()==v);cp=c||null;toast(c?'-'+c.p+'% OK':'Invalid coupon');rc()};
+function login(){const st='width:100%;background:#161616;border:1px solid #f5f1e833;color:var(--iv);padding:14px;margin:10px 0 6px;text-align:center';
+open(`<form class="txt" id="lf" style="text-align:center;margin:auto"><h3>ADMIN</h3>${FB_ON?`<input type="email" id="le1" placeholder="Admin email" autocomplete="username" style="${st}">`:''}<input type="password" id="lp" placeholder="Password" autocomplete="current-password" style="${st};margin-bottom:16px"><button class="btn solid" style="width:100%">LOGIN</button><p id="le" style="color:#e66;font-size:13px;margin-top:10px"></p></form>`);
+$('#lf').onsubmit=async e=>{e.preventDefault();
+if(FB_ON){try{await window.FBlogin($('#le1').value.trim(),$('#lp').value);adm=true;A('p')}catch(x){$('#le').textContent='Wrong email or password'}return}
+if(Date.now()<lockT){$('#le').textContent='Too many attempts. Wait 30s.';return}let h='';try{h=await sha($('#lp').value)}catch(x){}if(h&&h===(S.pw||H0)){adm=true;tries=0;A('p')}else{if(++tries>=5){lockT=Date.now()+30000;tries=0}$('#le').textContent='Wrong password'}}}
+function pf(id){const n=id=='new',p=n?{n:'',c:'tshirts',t:'tee',p:900,cl:['Black'],g:'',d:'',disc:0,img:''}:P[id];tmp=n?'':(p.img||'');
+return`<div class="g2"><div><label>IMAGE</label><div class="at" style="width:140px;height:170px;margin:6px 0" id="ip">${im(Object.assign({},p,{img:tmp}),p.cl[0])}</div><input type="file" id="if" accept="image/*"><button class="ib" data-ri>USE ILLUSTRATION</button></div><div><label>NAME</label><input id="fn" value="${esc(p.n)}"><label>CATEGORY</label><select id="fc">${Object.keys(T).map(k=>`<option value="${k}" ${k==p.c?'selected':''}>${T[k]}</option>`).join('')}</select><label>STYLE (ILLUSTRATION)</label><select id="ft">${['tee','hoodie','sweat','jeans','cargo','skinny','wide','jacket','tote','belt'].map(k=>`<option ${k==p.t?'selected':''}>${k}</option>`).join('')}</select></div></div><div class="g2"><div><label>PRICE (EGP)</label><input id="fp" type="number" min="0" value="${p.p}"></div><div><label>DISCOUNT %</label><input id="fd" type="number" min="0" max="90" value="${p.disc||0}"></div></div><label>BADGE</label><select id="fg">${[['','None'],['new','New'],['best','Best seller']].map(x=>`<option value="${x[0]}" ${x[0]==p.g?'selected':''}>${x[1]}</option>`).join('')}</select><label>COLORS</label><div class="chips" id="fk">${Object.keys(C).map(k=>`<label><input type="checkbox" value="${k}" ${p.cl.includes(k)?'checked':''}><i style="width:12px;height:12px;border-radius:50%;background:${C[k]};border:1px solid #fff5"></i>${k}</label>`).join('')}</div><label>DESCRIPTION</label><textarea id="fx" rows="3">${esc(p.d)}</textarea><button class="btn solid" data-sv style="padding:14px 34px">SAVE</button> <button class="ib" data-cn style="padding:14px 20px">CANCEL</button>`}
+function A(tb,ed){tb=tb||'p';eid=ed;const act=P.filter(p=>!p.del),rev=S.orders.reduce((a,o)=>a+(o.st=='Cancelled'?0:o.tot),0);let b='';
+if(tb=='p')b=ed!=null?pf(ed):`<button class="btn solid" data-ed="new" style="margin-bottom:12px;padding:12px 26px">+ ADD PRODUCT</button>`+act.map(p=>`<div class="ar"><div class="at">${im(p,p.cl[0])}</div><div class="am"><b>${esc(p.n)}</b><small>${esc(T[p.c]||p.c)} · ${p.disc?'<s>'+E(p.p)+'</s> '+E(ep(p)):E(p.p)} · ${esc(p.cl.join(' / '))}</small></div><button class="ib" data-ed="${p.id}">EDIT</button><button class="ib" data-dl="${p.id}">DELETE</button></div>`).join('');
+else if(tb=='d')b=`<label>SITEWIDE SALE % (all products)</label><div style="display:flex;gap:8px"><input id="sl" type="number" min="0" max="90" value="${S.sale}"><button class="ib" data-sale style="margin:4px 0 10px">APPLY</button></div><h3 style="font-size:16px;margin:18px 0 8px">COUPON CODES</h3><div style="display:flex;gap:8px"><input id="cc1" placeholder="CODE"><input id="cp1" type="number" placeholder="%" style="max-width:100px"><button class="ib" data-ca style="margin:4px 0 10px">ADD</button></div>`+S.coupons.map((c,i)=>`<div class="ar"><div class="am"><b>${esc(c.c)}</b> — ${c.p}% ${c.on?'':'(OFF)'}</div><button class="ib" data-ct="${i}">${c.on?'DISABLE':'ENABLE'}</button><button class="ib" data-cx="${i}">DELETE</button></div>`).join('');
+else if(tb=='o')b=S.orders.length?S.orders.map((o,i)=>`<div class="ar" style="align-items:flex-start"><div class="am"><b>${esc(o.id)}</b> · ${new Date(o.d).toLocaleString()}<small>${esc(o.n)} · ${esc(o.p)} · ${esc(o.c)}<br>${esc(o.a)}<br>${esc(o.pm)}</small><small>${o.items.map(x=>esc(x.n)+' ('+esc(x.c)+'/'+esc(x.s)+') ×'+x.q).join(', ')}</small></div><div style="text-align:end"><b>${E(o.tot)}</b><br><select data-os="${i}" style="width:auto;padding:6px;margin:6px 0">${['New','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s==o.st?'selected':''}>${s}</option>`).join('')}</select><br><button class="ib" data-ox="${i}">DELETE</button></div></div>`).join(''):'<p style="opacity:.6">No orders yet.</p>';
+else b=`<div class="g2"><div><label>SHIPPING FEE (EGP)</label><input id="sf" type="number" min="0" value="${S.ship}"></div><div><label>FREE SHIPPING OVER (EGP)</label><input id="sq" type="number" min="0" value="${S.free}"></div></div><button class="ib" data-ss>SAVE</button><h3 style="font-size:16px;margin:24px 0 8px">PASSWORD</h3><input id="np" type="password" placeholder="New password (min 6)" autocomplete="new-password"><button class="ib" data-np>UPDATE PASSWORD</button><h3 style="font-size:16px;margin:24px 0 8px">BACKUP / RESTORE</h3><textarea id="bk" rows="4" placeholder="Backup JSON"></textarea><button class="ib" data-ex>EXPORT</button> <button class="ib" data-im>IMPORT</button> <button class="ib" data-rs>RESET ALL</button><p style="font-size:12px;opacity:.6;margin-top:14px;line-height:1.7">${FB_ON?'Changes are saved online and visible to every visitor.':'Changes are saved in this browser on this device. Use EXPORT to back up.'}</p>`;
+const tl=[['p','Products'],['d','Discounts'],['o','Orders ('+S.orders.length+')'],['s','Settings']];
+open(`<div class="ad"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-inline-end:34px"><h3>RIV ADMIN</h3><small style="opacity:.7">${act.length} products · ${S.orders.length} orders · ${E(rev)}</small><button class="ib" data-lo>LOGOUT</button></div><div class="tb">${tl.map(x=>`<button class="tab ${x[0]==tb?'on':''}" data-at="${x[0]}">${x[1]}</button>`).join('')}</div>${b}</div>`)}
+$('#mb').addEventListener('change',e=>{const el=e.target;if(!adm)return;if(el.id=='if'&&el.files[0]){const r=new FileReader();r.onload=()=>{const g=new Image();g.onload=()=>{const k=Math.min(1,700/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=Math.round(g.width*k);c.height=Math.round(g.height*k);c.getContext('2d').drawImage(g,0,0,c.width,c.height);tmp=c.toDataURL('image/jpeg',.75);$('#ip').innerHTML=`<img src="${tmp}" alt="">`};g.src=r.result};r.readAsDataURL(el.files[0])}
+if(el.dataset.os!=null){S.orders[el.dataset.os].st=el.value;if(FB_ON&&window.FBorderUpd)window.FBorderUpd(S.orders[el.dataset.os]);ss()}});
+$('#mb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!adm)return;const D=b.dataset;
+if(D.at)A(D.at);else if(D.lo!=null){adm=false;if(FB_ON&&window.FBlogout)window.FBlogout();shut()}
+else if(D.ed!=null)A('p',D.ed=='new'?'new':+D.ed);
+else if(D.cn!=null)A('p');
+else if(D.ri!=null){tmp='';$('#ip').innerHTML=garment($('#ft').value,'Black')}
+else if(D.sv!=null){const k=[...document.querySelectorAll('#fk input:checked')].map(x=>x.value);if(!$('#fn').value.trim()||!k.length)return toast('Name + at least 1 color');
+const v={n:$('#fn').value.trim(),c:$('#fc').value,t:$('#ft').value,p:Math.max(0,+$('#fp').value||0),disc:Math.min(90,Math.max(0,+$('#fd').value||0)),g:$('#fg').value,cl:k,d:$('#fx').value.trim(),img:tmp};
+if(eid=='new')P.push(Object.assign({id:P.length},v));else Object.assign(P[eid],v);ss();refresh();toast('Saved');A('p')}
+else if(D.dl!=null){if(b.dataset.k){P[D.dl].del=true;ss();refresh();A('p')}else{b.dataset.k=1;b.textContent='SURE?';setTimeout(()=>{b.dataset.k='';b.textContent='DELETE'},3000)}}
+else if(D.sale!=null){S.sale=Math.min(90,Math.max(0,+$('#sl').value||0));ss();refresh();toast('Sale '+S.sale+'%');A('d')}
+else if(D.ca!=null){const c=$('#cc1').value.trim().toUpperCase(),p=Math.min(90,+$('#cp1').value||0);if(!c||!p)return toast('Code + %');S.coupons.push({c,p,on:1});ss();A('d')}
+else if(D.ct!=null){S.coupons[D.ct].on=S.coupons[D.ct].on?0:1;ss();A('d')}
+else if(D.cx!=null){S.coupons.splice(D.cx,1);ss();A('d')}
+else if(D.ox!=null){const od=S.orders.splice(D.ox,1)[0];if(FB_ON&&window.FBorderDel)window.FBorderDel(od);ss();A('o')}
+else if(D.ss!=null){S.ship=Math.max(0,+$('#sf').value||0);S.free=Math.max(0,+$('#sq').value||0);ss();rc();toast('Saved')}
+else if(D.np!=null){const v=$('#np').value;if(v.length<6)return toast('Min 6 characters');try{if(FB_ON)await window.FBpw(v);else{S.pw=await sha(v);ss()}$('#np').value='';toast('Password updated')}catch(x){toast('Not supported here')}}
+else if(D.ex!=null){const ta=$('#bk');ta.value=JSON.stringify(S);ta.select();try{document.execCommand('copy')}catch(x){}toast('Backup ready - copy it')}
+else if(D.im!=null){try{const j=JSON.parse($('#bk').value);if(!Array.isArray(j.products))throw 0;P.length=0;P.push(...j.products);['sale','coupons','orders','ship','free','pw'].forEach(k=>{if(j[k]!=null)S[k]=j[k]});ss();refresh();toast('Imported')}catch(x){toast('Invalid backup')}}
+else if(D.rs!=null){if(b.dataset.k){P.length=0;P.push(...JSON.parse(JSON.stringify(DP)));Object.assign(S,{sale:0,coupons:[{c:'RIV10',p:10,on:1}],orders:[],ship:80,free:3000,pw:''});ss();refresh();A('s');toast('Reset done')}else{b.dataset.k=1;b.textContent='SURE? CLICK AGAIN';setTimeout(()=>{b.dataset.k='';b.textContent='RESET ALL'},3000)}}});
+$('#adm').onclick=()=>adm?A('p'):login();
+window.RIV={toast,get:()=>({S,P}),apply:d=>{if(d.store)['sale','coupons','ship','free'].forEach(k=>{if(d.store[k]!=null)S[k]=d.store[k]});if(d.products&&d.products.length){P.length=0;P.push(...d.products)}refresh()},setAdmin:v=>{adm=v},setOrders:o=>{S.orders=o;if(adm&&document.querySelector('.tab.on[data-at="o"]'))A('o')}};
+let stopI=false;const intro=$('#intro');
+function endIntro(){if(stopI)return;stopI=true;intro.style.opacity=0;document.body.classList.add('go');setTimeout(()=>intro.remove(),1300)}
+$('#skip').onclick=endIntro;
+if(window.THREE){try{
+const cl=x=>Math.max(0,Math.min(1,x)),ea=x=>x*x*(3-2*x);
+const rn=new THREE.WebGLRenderer({canvas:$('#ic'),antialias:true});rn.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x050505);sc.fog=new THREE.FogExp2(0x050505,.07);
+const cam=new THREE.PerspectiveCamera(50,1,.1,60);
+const rz=()=>{rn.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?68:50;cam.updateProjectionMatrix()};rz();addEventListener('resize',rz);
+sc.add(new THREE.AmbientLight(0x556070,1));const mo=new THREE.DirectionalLight(0x8899bb,.7);mo.position.set(-5,8,6);sc.add(mo);
+const gl=new THREE.PointLight(0xffc44d,0,16);gl.position.set(0,2,-2.8);sc.add(gl);const gf=new THREE.PointLight(0xffd070,0,14);gf.position.set(0,2.6,2.5);sc.add(gf);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:.05});
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(80,80),M(0x101010));gr.rotation.x=-Math.PI/2;sc.add(gr);
+const cr=new THREE.Group();cr.position.z=-1;sc.add(cr);const st=M(0x2c2c2c),soil=M(0x2a1c12);
+const hole=new THREE.Mesh(new THREE.CircleGeometry(1.25,28),new THREE.MeshBasicMaterial({color:0x000000}));hole.rotation.x=-Math.PI/2;hole.position.y=.01;hole.scale.y=.7;cr.add(hole);
+const rim=new THREE.Mesh(new THREE.RingGeometry(1.2,1.42,28),new THREE.MeshBasicMaterial({color:0xffc44d,transparent:true,opacity:0}));rim.rotation.x=-Math.PI/2;rim.position.y=.02;rim.scale.y=.7;cr.add(rim);
+const rock=r=>new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),soil);
+for(let i=0;i<34;i++){const a=i/34*6.283,o=rock(.14+Math.random()*.2);o.position.set(Math.cos(a)*1.5,.08,Math.sin(a)*1.05);o.rotation.set(Math.random()*3,Math.random()*3,0);cr.add(o)}
+const debris=[...Array(60)].map(()=>{const o=rock(.04+Math.random()*.1),a=Math.random()*6.283;o.visible=false;cr.add(o);return{o,a,v:2+Math.random()*3.5,r:.5+Math.random()*1.8,d:Math.random()*2.2}});
+const cracks=[...Array(9)].map((_,i)=>{const g=new THREE.Group();g.rotation.y=i*.7+Math.random()*.3;const m=new THREE.Mesh(new THREE.BoxGeometry(1.4+Math.random()*1.4,.01,.035),new THREE.MeshBasicMaterial({color:0xffb52e}));m.position.set(m.geometry.parameters.width/2+1.3,.02,0);g.add(m);g.scale.setScalar(.01);cr.add(g);return g});
+const ts=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.9,.25),st);ts.position.set(0,.95,-1.6);ts.rotation.z=.06;cr.add(ts);
+const tc=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.25,24),st);tc.rotation.x=Math.PI/2;tc.position.set(-.06,1.9,-1.6);cr.add(tc);
+for(let i=0;i<22;i++){const g=new THREE.Group(),s=.6+Math.random()*.5,x=(3.5+Math.random()*10)*(Math.random()<.5?-1:1),z=-14+Math.random()*16;
+const b=new THREE.Mesh(new THREE.BoxGeometry(.7,s,.2),st);b.position.y=s/2;const c=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.2,12),st);c.rotation.x=Math.PI/2;c.position.y=s;g.add(b,c);g.position.set(x,0,z);g.rotation.z=(Math.random()-.5)*.2;g.rotation.y=(Math.random()-.5)*.5;sc.add(g)}
+const gc=document.createElement('canvas');gc.width=gc.height=128;const gx=gc.getContext('2d'),gg=gx.createRadialGradient(64,64,0,64,64,64);gg.addColorStop(0,'rgba(255,214,120,1)');gg.addColorStop(.4,'rgba(212,175,55,.4)');gg.addColorStop(1,'rgba(212,175,55,0)');gx.fillStyle=gg;gx.fillRect(0,0,128,128);
+const gt=new THREE.CanvasTexture(gc),sm=()=>new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,transparent:true,opacity:0,depthWrite:false});
+const sp=new THREE.Sprite(sm());sp.scale.set(10,10,1);sp.position.set(0,1.8,-2.4);sc.add(sp);const sp2=new THREE.Sprite(sm());sp2.scale.set(2.8,16,1);sp2.position.set(0,7,-2.4);sc.add(sp2);
+const fg=new THREE.Group();fg.position.set(0,-3.3,-1);sc.add(fg);const hm=M(0x0b0b0b),sk=M(0x8d6a4f),pn=M(0x2b2b2e),sh=M(0xf5f1e8);
+const tr=new THREE.Mesh(new THREE.CylinderGeometry(.46,.52,1.15,20),hm);tr.scale.z=.68;tr.position.y=1.78;fg.add(tr);
+const lc=document.createElement('canvas');lc.width=256;lc.height=200;const lx=lc.getContext('2d');lx.fillStyle='#d4af37';lx.textAlign='center';lx.font='800 110px Syne,Impact,sans-serif';lx.fillText('RIV',128,110);lx.font='600 17px Inter,sans-serif';lx.fillText('REBORN FROM THE DARK',128,150);
+const lg=new THREE.Mesh(new THREE.PlaneGeometry(.75,.58),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(lc),transparent:true}));lg.position.set(0,1.9,.345);fg.add(lg);
+const hd=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),hm);hd.position.set(0,2.65,-.04);fg.add(hd);const fc=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),sk);fc.position.set(0,2.6,.1);fg.add(fc);
+const limb=(x,y,r1,r2,h,m,sx)=>{const g=new THREE.Group();g.position.set(x,y,0);const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,14),m);c.position.y=-h/2;g.add(c);fg.add(g);return g};
+const a1=limb(-.66,2.15,.15,.13,1,hm),a2=limb(.66,2.15,.15,.13,1,hm),l1=limb(-.26,1.2,.24,.3,1.2,pn),l2=limb(.26,1.2,.24,.3,1.2,pn);
+[a1,a2].forEach(a=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),sk);h.position.y=-1.02;a.add(h)});[l1,l2].forEach(l=>{const s=new THREE.Mesh(new THREE.BoxGeometry(.34,.16,.5),sh);s.position.set(0,-1.22,.1);l.add(s)});
+const t0=performance.now();
+(function lp(){if(stopI)return;const t=(performance.now()-t0)/1000;
+const c=ea(cl(t/1.6)),k=ea(cl((t-1)/1.6)),p=ea(cl((t-2.2)/3.8)),sk2=t>1.2&&t<5.5?Math.sin(t*47)*.035*(1-p):0;
+cracks.forEach(g=>g.scale.setScalar(Math.max(.01,c)));
+debris.forEach(q=>{const u=t-1.6-q.d;q.o.visible=u>0&&u<1.4;if(q.o.visible){q.o.position.set(Math.cos(q.a)*q.r*(.4+u),Math.max(.05,q.v*u-4.5*u*u),Math.sin(q.a)*q.r*(.4+u)*.7);q.o.rotation.x=u*6}});
+fg.position.y=-3.3+p*3.3;fg.rotation.z=Math.sin(t*5)*.08*(p<1?1:0);
+const up=cl((t-5.6)/1.2);a1.rotation.z=-2.7*(1-up)-.15;a2.rotation.z=2.7*(1-up)+.15;
+rim.material.opacity=k;gl.position.set(0,.6,-1);gl.intensity=k*4;gf.intensity=k*1.4;sp.position.set(0,.5,-1.3);sp.material.opacity=k*.8;sp2.position.set(0,5,-1.5);sp2.material.opacity=k*.45;
+cam.position.set(Math.sin(t*.3)*.4+sk2,3-ea(cl(t/6))*1.1+sk2,7-t*.18);cam.lookAt(0,1.1+p*.3,-1);
+if(t>6.2)$('#itx').classList.add('on');if(t>8.2)$('#fl').style.opacity=1;if(t>9)return endIntro();
+rn.render(sc,cam);requestAnimationFrame(lp)})();
+}catch(e){endIntro()}}else endIntro();
+i18n();
+</script>
+<style>
+.fx{position:fixed;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;gap:8px}
+.fx button,.fx a{border:1px solid #f5f1e855;background:#141414;color:#f5f1e8;border-radius:30px;padding:10px 14px;font:13px Inter,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.hrt{position:absolute;bottom:8px;inset-inline-end:8px;z-index:3;background:#000a;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px}
+.card .im{position:relative}
+.xb{padding:20px;color:var(--iv)}.xb input,.xb textarea,.xb select{width:100%;box-sizing:border-box;background:#161616;color:var(--iv);border:1px solid #f5f1e833;padding:10px;margin:5px 0}
+.xb table{width:100%;text-align:center;border-collapse:collapse}.xb td,.xb th{border:1px solid #f5f1e833;padding:7px}
+#sz button.no{opacity:.3;text-decoration:line-through}
+#pi{perspective:900px;touch-action:pan-y}#pi>*{transition:transform .15s}
+#excl .grid{padding-top:12px}
+</style>
+<script>
+/* ===== RIV settings: املأ البيانات دي ===== */
+const CFG={whatsapp:'201280448078',vodafone:'',orange:'',etisalat:'',we:'',instapay:'',cardLink:''}; /* whatsapp: 2010XXXXXXXX */
+(()=>{
+const x=(e,a)=>L=='ar'?a:e, get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}, set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){toast(x('Storage full','المساحة خلصت'))}};
+let W=get('riv_wish',[]);
+const box=h=>open(`<div class="xb">${h}</div>`);
+const list=(a,empty)=>a.length?a.map(p=>`<p><button class="ib" data-pr="${p.id}">${esc(p.n)}</button> ${pr(p)}</p>`).join(''):`<p>${empty}</p>`;
+
+const sec=document.createElement('section');sec.id='excl';sec.innerHTML='<h2>RIV EXCLUSIVE</h2><div class="grid"></div>';
+document.querySelector('#shop').after(sec);
+const deco=()=>{
+ document.querySelectorAll('.card[data-id]').forEach(c=>{const i=+c.dataset.id;let h=c.querySelector('.hrt');if(!h){h=document.createElement('button');h.className='hrt';h.setAttribute('aria-label','Wishlist');c.querySelector('.im').append(h)}h.textContent=W.includes(i)?'♥':'♡'});
+};
+const excl=()=>{const a=P.filter(p=>p.ex&&!p.del);sec.querySelector('.grid').innerHTML=a.length?a.map(p=>`<div class="card" data-id="${p.id}" style="opacity:1;transform:none"><div class="im">${im(p,p.cl[0])}</div><div class="in"><h3>${esc(p.n)}</h3><div class="pr">${pr(p)}</div></div></div>`).join(''):`<p style="text-align:center">${x('Limited pieces coming soon','قطع محدودة قريباً')}</p>`;deco()};
+const g0=grid;grid=function(){g0();excl()};excl();
+document.addEventListener('click',e=>{
+ const h=e.target.closest('.hrt');if(h){e.stopPropagation();e.preventDefault();const i=+h.closest('.card').dataset.id;W=W.includes(i)?W.filter(v=>v!=i):[...W,i];set('riv_wish',W);deco();return}
+ const c=e.target.closest('#excl .card');if(c)prod(+c.dataset.id);
+ const b=e.target.closest('[data-pr]');if(b)prod(+b.dataset.pr);
+},true);
+
+const p0=prod;prod=function(id){p0(id);const p=P[id],tx=document.querySelector('.pd .tx');if(!tx)return;
+ const out=()=>p.out||[],szs=[...document.querySelectorAll('#sz button')];
+ const paint=()=>{szs.forEach(b=>b.classList.toggle('no',out().includes(b.textContent)));const on=szs.find(b=>b.classList.contains('on'));if(!on||out().includes(on.textContent)){const f=szs.find(b=>!out().includes(b.textContent));if(f)f.click()}const a=$('#add');a.disabled=out().length>=szs.length;if(a.disabled)a.textContent=x('SOLD OUT','خلصان')};paint();
+ $('#sz').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&out().includes(b.textContent)){e.stopImmediatePropagation();toast(x('Size unavailable','المقاس غير متاح'))}},true);
+ const oc=$('#sz').onclick;$('#sz').onclick=e=>{const b=e.target.closest('button');if(b&&!out().includes(b.textContent))oc(e)};
+ const rv=get('riv_rev',{})[id]||[];
+ tx.insertAdjacentHTML('beforeend',`<p><button class="ib" id="gd">${x('Size guide','دليل المقاسات')}</button></p>
+ ${adm?`<div><b>المقاسات الخلصانة (دوس للتغيير)</b><div>${SZ.map(s=>`<button class="ib" data-o="${s}">${s}${out().includes(s)?' ✕':''}</button>`).join(' ')}</div><button class="ib" id="exb">${p.ex?'شيل من':'ضيف لـ'} RIV EXCLUSIVE</button></div>`:''}
+ <div class="xb" style="padding:12px 0"><b>${x('Reviews','التقييمات')}</b>${rv.map(r=>`<p>${'★'.repeat(r.s)} ${esc(r.t)}${r.i?`<br><img src="${r.i}" width="90" alt="">`:''}</p>`).join('')}
+ <select id="rs">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`)}</select><textarea id="rt" placeholder="${x('Your comment','تعليقك')}"></textarea><input type="file" id="rf" accept="image/*"><button class="ib" id="rb">${x('Send','ابعت')}</button></div>`);
+ /* drag to tilt */
+ const pi=$('#pi');pi.onpointermove=e=>{const r=pi.getBoundingClientRect(),el=pi.firstElementChild;if(el)el.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*50}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*20}deg)`};pi.onpointerleave=()=>{if(pi.firstElementChild)pi.firstElementChild.style.transform=''};
+ $('#gd').onclick=()=>{box(`<h3>${x('Size guide (cm)','دليل المقاسات (سم)')}</h3>${p.c=='accessories'?`<p>${x('One size','مقاس واحد')}</p>`:p.c=='pants'?'<table><tr><th>Size</th><th>Waist</th><th>Length</th></tr><tr><td>S</td><td>76</td><td>98</td></tr><tr><td>M</td><td>81</td><td>100</td></tr><tr><td>L</td><td>86</td><td>102</td></tr><tr><td>XL</td><td>91</td><td>104</td></tr><tr><td>XXL</td><td>97</td><td>106</td></tr></table>':'<table><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>S</td><td>104</td><td>68</td></tr><tr><td>M</td><td>110</td><td>70</td></tr><tr><td>L</td><td>116</td><td>72</td></tr><tr><td>XL</td><td>122</td><td>74</td></tr><tr><td>XXL</td><td>128</td><td>76</td></tr></table>'}<p><button class="ib" data-pr="${id}">${x('Back','رجوع')}</button></p>`)};
+ tx.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const s=b.dataset.o;p.out=out().includes(s)?out().filter(v=>v!=s):[...out(),s];ss();prod(id)});
+ if($('#exb'))$('#exb').onclick=()=>{p.ex=!p.ex;ss();excl();prod(id)};
+ $('#rb').onclick=async()=>{const t=$('#rt').value.trim();if(!t)return toast(x('Write a comment','اكتب تعليق'));let i='';const f=$('#rf').files[0];if(f)try{const m=await createImageBitmap(f),k=Math.min(1,300/m.width),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);i=c.toDataURL('image/jpeg',.7)}catch(_){}const all=get('riv_rev',{});(all[id]=all[id]||[]).push({s:+$('#rs').value,t,i});set('riv_rev',all);prod(id)};
+};
+
+const k0=$('#cko').onclick;$('#cko').onclick=e=>{k0(e);const f=$('#fm');if(!f)return;
+ const me=get('riv_me',{});['n','p'].forEach(k=>{if(me[k])f.elements[k].value=me[k]});
+ const info=document.createElement('p');f.querySelector('.pay').after(info);
+ const ref=document.createElement('input');ref.hidden=true;ref.placeholder=x('Number you transferred from','الرقم أو الحساب اللي حولت منه');info.after(ref);
+ f.querySelector('.pay').onchange=()=>{const s=f.querySelector('.pay input:checked').parentNode.textContent,num=/Vodafone|فودافون/.test(s)?CFG.vodafone:/Orange|اورنج|أورنج/.test(s)?CFG.orange:/Insta|انستا|إنستا/.test(s)?CFG.instapay:/e&/.test(s)?CFG.etisalat:/WE Pay/.test(s)?CFG.we:'';
+  ref.hidden=!num;ref.required=!!num;
+  info.textContent=/Cash on|الاستلام/.test(s)?'':/Card|بطاقة|كارت|Meeza|ميزة/.test(s)?x('We will send you a payment link after the order.','هنبعتلك لينك الدفع بعد الطلب.'):num?x('Transfer to: ','حوّل على: ')+num:x('We will contact you with transfer details.','هنتواصل معاك ببيانات التحويل.');
+  if(CFG.cardLink&&/Card|بطاقة|كارت|Meeza|ميزة/.test(s))info.innerHTML=`<a href="${esc(CFG.cardLink)}" target="_blank" rel="noopener">${x('Pay by card','ادفع بالكارت')}</a>`};
+ const s0=f.onsubmit;f.onsubmit=ev=>{if(!ref.hidden&&ref.value)f.querySelector('.pay input:checked').parentNode.insertAdjacentHTML('beforeend',`<span hidden> | ${esc(ref.value)}</span>`);s0(ev);const m=$('#mb').textContent.match(/RIV-\d{6}/);if(m)set('riv_mine',[m[0],...get('riv_mine',[])])};
+};
+
+const account=()=>{const me=get('riv_me',{}),mine=get('riv_mine',[]);
+ box(`<h3>${x('My account','حسابي')}</h3><input id="an" placeholder="${x('Name','الاسم')}" value="${esc(me.n||'')}"><input id="ap" type="tel" placeholder="${x('Phone','الموبايل')}" value="${esc(me.p||'')}"><button class="ib" id="as">${x('Save','حفظ')}</button><h3>${x('My orders','طلباتي')}</h3>${mine.map(n=>{const o=S.orders.find(o=>o.id==n);return`<p><b>${esc(n)}</b>: ${o?esc(o.st):x('Contact us for status','كلمنا لمعرفة الحالة')}</p>`}).join('')||`<p>${x('No orders yet','مفيش طلبات لسه')}</p>`}`);
+ $('#as').onclick=()=>{set('riv_me',{n:$('#an').value,p:$('#ap').value});toast(x('Saved','اتحفظ'))}};
+const fx=document.createElement('div');fx.className='fx';fx.innerHTML='<button id="bw">♡</button><button id="ba">👤</button><a id="bc" href="https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('السلام عليكم، عندي استفسار عن منتجات RIV')+'" target="_blank" rel="noopener">WhatsApp</a>';document.body.append(fx);
+$('#bw').onclick=()=>box(`<h3>Wishlist</h3>${list(P.filter(p=>W.includes(p.id)&&!p.del),x('Nothing saved yet','لسه مفيش منتجات محفوظة'))}`);
+$('#ba').onclick=account;
+})();
+</script>
+<style>#lang{background:#d4af37;color:#000;font-weight:700}</style>
+<script>(()=>{
+Object.assign(AR,{'REBORN FROM THE DARK':'ولدنا من جديد من قلب الظلام','SCROLL':'انزل','BUILT':'مصنوعين','DIFFERENT.':'بشكل مختلف','MANIFESTO':'مبدأنا','WEAR YOUR IDENTITY.':'البس هويتك','DESIGNED & DEVELOPED BY':'تصميم وتطوير','© 2026 RIV. All rights reserved. ·':'© 2026 RIV. كل الحقوق محفوظة ·','Admin':'الإدارة','Coupon code':'كود الخصم','SKIP ▸':'تخطي ▸','Visa / Mastercard / Meeza Card':'فيزا / ماستركارد / ميزة','Orange Cash':'أورنج كاش','e& Cash':'كاش e&','WE Pay':'وي باي','Fawry':'فوري','Aman':'أمان','valU Installments':'تقسيط valU','Email':'البريد الإلكتروني','Size guide':'دليل المقاسات','Chest':'الصدر','Length':'الطول','Waist':'الوسط','Black':'أسود','Ivory':'عاجي','Charcoal':'رمادي غامق','Burgundy':'نبيتي','Olive':'زيتي','Navy':'كحلي','Grey':'رمادي','Sand':'رملي','Gold':'ذهبي','Washed':'مغسول'});
+Object.assign(AR,{"Reborn Oversized Tee": "تيشيرت ريبورن أوفر سايز", "Heavyweight 240gsm cotton with a dropped shoulder and boxy cut. Tonal RIV embroidery at the chest.": "قطن تقيل 240 جرام، كتف نازل وقصة مربعة، وتطريز RIV على الصدر.", "Eclipse Oversized Tee": "تيشيرت إكليبس أوفر سايز", "Garment-dyed for a lived-in fade. Relaxed fit, ribbed collar, back print.": "مصبوغ بشكل يديله مظهر مغسول، قصة مريحة وياقة مضلعة وطبعة على الضهر.", "Void Graphic Tee": "تيشيرت فويد بطبعة", "Oversized silhouette with oversized back graphic — REBORN FROM THE DARK.": "قصة أوفر سايز بطبعة كبيرة على الضهر.", "Nocturne Premium Hoodie": "هودي نوكتيرن بريميم", "450gsm brushed-back fleece, double-layer hood, kangaroo pocket. Built to last years.": "قطيفة 450 جرام، زعبوط طبقتين وجيب كنغر. معمول يعيش سنين.", "Phantom Zip Hoodie": "هودي فانتوم بسوستة", "Full zip heavyweight hoodie with matte hardware and embroidered back crest.": "هودي تقيل بسوستة كاملة وإكسسوارات مطفية وشعار مطرز على الضهر.", "Dusk Sweatshirt": "سويت شيرت داسك", "Crewneck in loopback terry. Dense rib, clean lines, quiet luxury.": "رقبة دائرية من قماش تيري، خطوط بسيطة وشيك.", "Shadow Sweatshirt": "سويت شيرت شادو", "Oversized crewneck with raw hem and tonal RIV chest logo.": "أوفر سايز برقبة دائرية وحرف خام وشعار RIV على الصدر.", "Abyss Baggy Jeans": "جينز أبيس باجي", "Wide-leg 14oz Japanese-style denim with a low rise and stacked hem.": "جينز 14 أونصة برجل واسعة ووسط واطي.", "Gravity Baggy Jeans": "جينز جرافيتي باجي", "Extreme baggy fit, hand-finished fading and reinforced seams.": "قصة باجي جدًا بتفتيح يدوي وخياطة متينة.", "Rogue Cargo Pants": "بنطلون كارجو روج", "Technical cotton twill, six utility pockets and adjustable ankle toggles.": "قماش قطن متين، ستة جيوب وأستك قابل للتعديل عند الكاحل.", "Stealth Cargo Pants": "بنطلون كارجو ستيلث", "Relaxed tapered cargo with matte nylon pockets and a clean silhouette.": "كارجو مريح بيضيق من تحت وجيوب نايلون مطفية.", "Obsidian Premium Jacket": "جاكيت أوبسيديان بريميم", "Structured padded jacket with a storm collar, hidden zip and satin lining.": "جاكيت مبطن بياقة عالية وسوستة مخفية وبطانة ساتان.", "Sovereign Bomber": "بومبر سوفرين", "Cropped bomber in heavy twill. Ribbed trims and a hand-stitched RIV patch.": "بومبر قصير من قماش تقيل وباتش RIV متخيط يدوي.", "Nightfall Coach Jacket": "جاكيت كوتش نايتفول", "Lightweight water-repellent coach jacket with snap buttons.": "جاكيت خفيف طارد للمية بكباسين.", "Gilded Oversized Tee": "تيشيرت جيلديد أوفر سايز", "Oversized heavyweight tee with a gold foil RIV crest. Dropped shoulders, boxy fit.": "تيشيرت تقيل بشعار RIV ذهبي، كتف نازل وقصة واسعة.", "Raw Edge Oversized Tee": "تيشيرت رو إيدج أوفر سايز", "Extra-long oversized cut with raw hems and a washed vintage feel.": "قصة طويلة بحرف خام وملمس قديم مغسول.", "Midnight Boxy Tee": "تيشيرت ميدنايت واسع", "Boxy oversized tee in dense jersey. Clean, minimal, heavy.": "تيشيرت واسع من جيرسيه تقيل، بسيط ونضيف.", "Oversized Long Sleeve Tee": "تيشيرت أوفر سايز بكم طويل", "Oversized long sleeve with ribbed cuffs and an oversized back print.": "كم طويل بأساور مضلعة وطبعة كبيرة على الضهر.", "Gold Crest Hoodie": "هودي الشعار الذهبي", "Oversized heavyweight hoodie with an embroidered gold crest and a dropped shoulder.": "هودي أوفر سايز تقيل بشعار ذهبي مطرز وكتف نازل.", "Oversized Heavy Hoodie": "هودي تقيل أوفر سايز", "Ultra oversized hoodie in 400gsm fleece with a cropped boxy body.": "هودي واسع جدًا من قطيفة 400 جرام بقصة قصيرة.", "Skinny Jeans Noir": "جينز سكيني أسود", "Clean skinny fit in stretch denim. Sharp, slim, all-day comfort.": "سكيني من جينز مطاط، مظبوط ومريح طول اليوم.", "Ash Skinny Jeans": "جينز آش سكيني", "Slim skinny jeans with a faded ash wash and ankle zip.": "سكيني بغسلة رمادي وسوستة عند الكاحل.", "Skinny Cargo": "كارجو سكيني", "Slim cargo with tapered legs and discreet side pockets.": "كارجو ضيق برجل بتضيق من تحت وجيوب جانبية هادية.", "Wide Leg Jeans": "جينز واسع", "Ultra wide leg denim with a high drape and a stacked hem.": "رجل واسعة جدًا بانسدال عالي.", "Wide Leg Trousers": "بنطلون قماش واسع", "Tailored wide leg trousers in a fluid heavy twill with a front pleat.": "بنطلون قماش برجل واسعة وكسرة من قدام.", "Wide Leg Cargo": "كارجو واسع", "Wide leg cargo with a relaxed drape and oversized utility pockets.": "كارجو برجل واسعة وجيوب كبيرة.", "Gold Buckle Belt": "حزام بتوكة ذهبي", "Full-grain leather belt with a matte gold RIV buckle.": "حزام جلد طبيعي بتوكة RIV ذهبي مطفي.", "Night Crossbody Bag": "شنطة كروس نايت", "Compact crossbody bag with a water-repellent shell and gold zip.": "شنطة كروس صغيرة طاردة للمية بسوستة ذهبي.", "Reborn Tote Bag": "شنطة توت ريبورن", "Heavy canvas tote with reinforced handles and a gold printed crest.": "شنطة قماش تقيل بإيدين متينة وشعار ذهبي مطبوع.", "Brown": "بني", "Cream": "كريمي"});
+const tr=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest('script,style,.ad'))continue;const k=n.nodeValue.trim();const q=k.match(/^(.+?) ×(\d+)$/);if(L=='ar'&&q&&AR[q[1]]){n.nodeValue=AR[q[1]]+' ×'+q[2];continue}if(L=='ar'&&AR[k]){n._en=n.nodeValue;n._ar=n.nodeValue.replace(k,AR[k]);n.nodeValue=n._ar}else if(L!='ar'&&n._en&&n.nodeValue==n._ar)n.nodeValue=n._en}
+document.querySelectorAll('input[placeholder="Coupon code"],input[placeholder="كود الخصم"]').forEach(i=>i.placeholder=t('Coupon code'))};
+const i0=i18n;i18n=function(){i0();tr()};
+const b=document.getElementById('lang'),c=b.onclick;b.onclick=e=>{if(c)c.call(b,e);else{L=L=='ar'?'en':'ar';i18n()}try{localStorage.setItem('riv_lang',L)}catch(_){}};
+try{L=localStorage.getItem('riv_lang')||'ar'}catch(_){L='ar'}i18n();
+new MutationObserver(()=>{if(L=='ar')tr()}).observe(document.body,{childList:true,subtree:true});
+})();</script>
+<script type="module">
+const cfg=window.FIREBASE_CONFIG;
+if(cfg){try{
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const [A,F,U]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')]);
+const app=A.initializeApp(cfg),db=F.getFirestore(app),au=U.getAuth(app),pc=F.collection(db,'products');
+let last={},auth=false,unsub=null;
+const T=m=>window.RIV.toast(m);
+F.onSnapshot(pc,s=>{if(s.empty)return;const arr=s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);last={};arr.forEach(p=>{last[p.id]=JSON.stringify(p)});window.RIV.apply({products:arr})},e=>console.warn(e));
+F.onSnapshot(F.doc(db,'store','main'),s=>{if(s.exists())window.RIV.apply({store:s.data()})},e=>console.warn(e));
+window.FBsync=async()=>{if(!auth)return;const {S,P}=window.RIV.get(),w=[];P.forEach(p=>{const j=JSON.stringify(p);if(last[p.id]!==j){last[p.id]=j;w.push(F.setDoc(F.doc(pc,String(p.id)),JSON.parse(j)))}});w.push(F.setDoc(F.doc(db,'store','main'),JSON.parse(JSON.stringify({sale:S.sale,coupons:S.coupons,ship:S.ship,free:S.free}))));try{await Promise.all(w)}catch(e){T('Save failed: '+(e.code||e.message))}};
+window.FBorder=async o=>{try{await F.addDoc(F.collection(db,'orders'),o)}catch(e){console.warn(e)}};
+window.FBorderUpd=o=>F.updateDoc(F.doc(db,'orders',o.fid),{st:o.st}).catch(e=>T('Failed: '+e.code));
+window.FBorderDel=o=>F.deleteDoc(F.doc(db,'orders',o.fid)).catch(e=>T('Failed: '+e.code));
+window.FBlogin=(e,p)=>U.signInWithEmailAndPassword(au,e,p);
+window.FBlogout=()=>U.signOut(au);
+window.FBpw=p=>U.updatePassword(au.currentUser,p);
+U.onAuthStateChanged(au,u=>{auth=!!u;window.RIV.setAdmin(auth);if(unsub){unsub();unsub=null}
+if(u){unsub=F.onSnapshot(F.query(F.collection(db,'orders'),F.orderBy('d','desc')),s=>window.RIV.setOrders(s.docs.map(d=>Object.assign({fid:d.id},d.data()))),e=>console.warn(e));
+F.getDocs(pc).then(s=>{if(s.empty){last={};window.FBsync()}}).catch(()=>{})}
+else window.RIV.setOrders([])});
+}catch(e){console.warn('Firebase init failed',e)}}
+</script>
+</body>
+</html>
